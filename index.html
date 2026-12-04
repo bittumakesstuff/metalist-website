@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#171717" />
-  <title>Case File 0401 — A Birthday Investigation</title>
+  <title>Case File 0412 — A Birthday Investigation</title>
+
   <style>
     :root {
       --ink: #20201e;
@@ -17,8 +18,14 @@
       --shadow: 0 22px 70px rgba(0,0,0,.18);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -37,6 +44,7 @@
       position: relative;
       overflow: hidden;
     }
+
     .site-shell::before {
       content: '';
       position: absolute;
@@ -47,7 +55,11 @@
       mix-blend-mode: multiply;
     }
 
-    header, main, footer { position: relative; z-index: 1; }
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -60,19 +72,25 @@
       letter-spacing: .2em;
       text-transform: uppercase;
     }
-    .topbar span:last-child { color: #d58c84; text-align: right; }
+
+    .topbar span:last-child {
+      color: #d58c84;
+      text-align: right;
+    }
 
     .hero {
       padding: 70px 8% 42px;
       text-align: center;
       position: relative;
     }
+
     .eyebrow {
       color: var(--red);
       font: 700 11px/1.4 Arial, sans-serif;
       letter-spacing: .3em;
       text-transform: uppercase;
     }
+
     h1 {
       margin: 17px 0 10px;
       font-size: clamp(42px, 7vw, 76px);
@@ -80,7 +98,12 @@
       font-weight: 500;
       letter-spacing: -.055em;
     }
-    h1 em { color: var(--red); font-style: italic; }
+
+    h1 em {
+      color: var(--red);
+      font-style: italic;
+    }
+
     .subtitle {
       max-width: 560px;
       margin: 18px auto 0;
@@ -88,6 +111,7 @@
       font-size: 17px;
       line-height: 1.7;
     }
+
     .red-mark {
       width: 58px;
       height: 58px;
@@ -98,7 +122,9 @@
       transform: rotate(-8deg);
       opacity: .9;
     }
-    .red-mark::before, .red-mark::after {
+
+    .red-mark::before,
+    .red-mark::after {
       content: '';
       position: absolute;
       top: 18px;
@@ -107,8 +133,15 @@
       border-radius: 50%;
       background: var(--red);
     }
-    .red-mark::before { left: 15px; }
-    .red-mark::after { right: 15px; }
+
+    .red-mark::before {
+      left: 15px;
+    }
+
+    .red-mark::after {
+      right: 15px;
+    }
+
     .red-mark i {
       position: absolute;
       left: 13px;
@@ -124,30 +157,38 @@
       margin: 0 8%;
       background: var(--line);
     }
+
+    /* BIRTHDAY TIMER */
+
     .countdown-section {
       padding: 42px 8% 50px;
       text-align: center;
     }
+
     .section-label {
       color: var(--muted);
       font: 700 10px/1.4 Arial, sans-serif;
       letter-spacing: .24em;
       text-transform: uppercase;
     }
+
     .countdown {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 13px;
       max-width: 650px;
       margin: 25px auto 12px;
     }
+
     .time-box {
       padding: 19px 8px 15px;
       border: 1px solid rgba(35,33,29,.25);
       background: rgba(255,255,255,.27);
       position: relative;
     }
-    .time-box::before, .time-box::after {
+
+    .time-box::before,
+    .time-box::after {
       content: '';
       position: absolute;
       top: 50%;
@@ -158,14 +199,22 @@
       background: var(--paper);
       border: 1px solid rgba(35,33,29,.2);
     }
-    .time-box::before { left: -4px; }
-    .time-box::after { right: -4px; }
+
+    .time-box::before {
+      left: -4px;
+    }
+
+    .time-box::after {
+      right: -4px;
+    }
+
     .number {
       display: block;
       font: 500 clamp(32px, 5vw, 48px)/1 Arial, sans-serif;
       letter-spacing: -.06em;
       font-variant-numeric: tabular-nums;
     }
+
     .unit {
       display: block;
       margin-top: 10px;
@@ -174,12 +223,15 @@
       letter-spacing: .2em;
       text-transform: uppercase;
     }
+
     .countdown-note {
       margin: 15px 0 0;
       color: #6f685e;
       font-size: 14px;
       font-style: italic;
     }
+
+    /* EVIDENCE SECTION */
 
     .case-section {
       display: grid;
@@ -189,6 +241,7 @@
       background: var(--paper-deep);
       align-items: center;
     }
+
     .photo-wrap {
       width: min(100%, 390px);
       margin: 0 auto;
@@ -198,6 +251,7 @@
       transform: rotate(-2deg);
       position: relative;
     }
+
     .photo-wrap::before {
       content: 'EVIDENCE A';
       position: absolute;
@@ -211,6 +265,7 @@
       letter-spacing: .2em;
       z-index: 2;
     }
+
     .photo-wrap img {
       display: block;
       width: 100%;
@@ -219,6 +274,7 @@
       object-fit: contain;
       background: #d4c9b5;
     }
+
     .photo-placeholder {
       display: none;
       place-items: center;
@@ -226,11 +282,18 @@
       padding: 24px;
       text-align: center;
       color: #655e53;
-      background: repeating-linear-gradient(135deg, #ded4c3, #ded4c3 10px, #e9e0d1 10px, #e9e0d1 20px);
+      background: repeating-linear-gradient(
+        135deg,
+        #ded4c3,
+        #ded4c3 10px,
+        #e9e0d1 10px,
+        #e9e0d1 20px
+      );
       font: 700 11px/1.8 Arial, sans-serif;
       letter-spacing: .12em;
       text-transform: uppercase;
     }
+
     .photo-caption {
       margin: 12px 0 0;
       text-align: center;
@@ -238,7 +301,11 @@
       font-size: 13px;
       font-style: italic;
     }
-    .case-copy .eyebrow { margin-bottom: 13px; }
+
+    .case-copy .eyebrow {
+      margin-bottom: 13px;
+    }
+
     h2 {
       margin: 0 0 17px;
       font-size: clamp(30px, 4vw, 43px);
@@ -246,11 +313,13 @@
       font-weight: 500;
       letter-spacing: -.04em;
     }
+
     .case-copy p {
       color: #5e584f;
       font-size: 15px;
       line-height: 1.8;
     }
+
     .clue {
       margin-top: 22px;
       padding-left: 15px;
@@ -261,11 +330,18 @@
       line-height: 1.65;
     }
 
+    /* CLOSING SECTION */
+
     .closing {
       padding: 58px 8% 62px;
       text-align: center;
     }
-    .closing h2 { max-width: 620px; margin: 13px auto; }
+
+    .closing h2 {
+      max-width: 620px;
+      margin: 13px auto;
+    }
+
     .closing p {
       max-width: 570px;
       margin: 0 auto;
@@ -273,6 +349,9 @@
       font-size: 15px;
       line-height: 1.8;
     }
+
+    /* BUTTON */
+
     .button {
       display: inline-block;
       margin-top: 25px;
@@ -286,19 +365,14 @@
       text-transform: uppercase;
       transition: background .2s, transform .2s;
     }
-    .button:hover { background: var(--red-dark); transform: translateY(-2px); }
-    .reveal {
-      display: none;
-      max-width: 620px;
-      margin: 26px auto 0;
-      padding: 25px;
-      border: 1px dashed rgba(181,46,50,.55);
-      background: rgba(255,255,255,.3);
-      color: #4c463e;
-      font-size: 16px;
-      line-height: 1.8;
+
+    .button:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
     }
-    .reveal.show { display: block; animation: appear .45s ease both; }
+
+    /* MESSAGE POPUP */
+
     .birthday-dialog {
       width: min(620px, calc(100% - 28px));
       max-width: none;
@@ -311,6 +385,7 @@
       text-align: center;
       box-shadow: 0 24px 90px rgba(0,0,0,.35);
     }
+
     .letter-kicker {
       margin: 0 0 8px;
       color: var(--muted);
@@ -318,6 +393,7 @@
       letter-spacing: .2em;
       text-transform: uppercase;
     }
+
     .letter-message {
       margin: 24px auto 0;
       max-width: 510px;
@@ -326,27 +402,56 @@
       font-size: 15px;
       line-height: 1.8;
     }
-    .letter-message p { margin: 0 0 14px; }
+
+    .letter-message p {
+      margin: 0 0 14px;
+    }
+
     .letter-message .signoff {
       margin-top: 22px;
       color: var(--red-dark);
       font-style: italic;
       text-align: right;
     }
-    .birthday-dialog[open] { animation: appear .55s ease both; }
+
+    .birthday-dialog[open] {
+      animation: appear .55s ease both;
+    }
+
     .birthday-dialog::backdrop {
       background: rgba(13,13,12,.82);
       backdrop-filter: blur(5px);
     }
-    .birthday-dialog .red-mark { margin: 20px auto 25px; }
-    .birthday-dialog h2 { margin-bottom: 15px; color: var(--red); }
+
+    .birthday-dialog .red-mark {
+      margin: 20px auto 25px;
+    }
+
+    .birthday-dialog h2 {
+      margin-bottom: 15px;
+      color: var(--red);
+    }
+
     .birthday-dialog p {
       margin: 0 auto;
       color: #625d54;
       font-size: 16px;
       line-height: 1.85;
     }
-    @keyframes appear { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* FOOTER */
 
     footer {
       display: flex;
@@ -359,148 +464,401 @@
       letter-spacing: .15em;
       text-transform: uppercase;
     }
-    footer span:last-child { color: #d58c84; text-align: right; }
+
+    footer span:last-child {
+      color: #d58c84;
+      text-align: right;
+    }
+
+    /* MOBILE RESPONSIVENESS */
 
     @media (max-width: 680px) {
-      .site-shell { width: 100%; margin: 0 auto; }
-      .topbar { padding: 17px 6%; font-size: 8px; }
-      .hero { padding: 58px 7% 36px; }
-      .subtitle { font-size: 15px; }
-      .countdown-section { padding: 35px 6% 42px; }
-      .countdown { gap: 7px; }
-      .time-box { padding: 15px 3px 12px; }
-      .unit { font-size: 8px; letter-spacing: .12em; }
-      .case-section { grid-template-columns: 1fr; gap: 38px; padding: 46px 9%; }
-      .photo-wrap { max-width: 430px; width: 100%; margin: 0 auto; }
-      .case-copy { text-align: center; }
-      .clue { text-align: left; }
-      .closing { padding: 48px 8%; }
-      footer { font-size: 8px; padding: 16px 6%; }
+      .site-shell {
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        padding: 17px 6%;
+        font-size: 8px;
+      }
+
+      .hero {
+        padding: 58px 7% 36px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+      }
+
+      .countdown-section {
+        padding: 35px 6% 42px;
+      }
+
+      .countdown {
+        gap: 7px;
+      }
+
+      .time-box {
+        padding: 15px 3px 12px;
+      }
+
+      .unit {
+        font-size: 8px;
+        letter-spacing: .12em;
+      }
+
+      .case-section {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 46px 9%;
+      }
+
+      .photo-wrap {
+        max-width: 430px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .case-copy {
+        text-align: center;
+      }
+
+      .clue {
+        text-align: left;
+      }
+
+      .closing {
+        padding: 48px 8%;
+      }
+
+      footer {
+        font-size: 8px;
+        padding: 16px 6%;
+      }
     }
+
     @media (max-width: 360px) {
-      .number { font-size: 28px; }
-      .countdown { gap: 5px; }
+      .number {
+        font-size: 28px;
+      }
+
+      .countdown {
+        gap: 5px;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <div class="site-shell">
+
     <header class="topbar">
       <span>California Bureau of Investigation</span>
       <span>Confidential · Birthday Division</span>
     </header>
 
     <main>
+
+      <!-- HERO SECTION -->
+
       <section class="hero">
-        <div class="eyebrow">Case no. 04–01–2027 · Active investigation</div>
-        <h1>The case of<br /><em>the birthday boy.</em></h1>
-        <p class="subtitle">A suspiciously good human has been identified. Our chief consultant has one question: how many days until the celebrations begin?</p>
-        <div class="red-mark" aria-label="A little red smiley mark"><i></i></div>
+
+        <div class="eyebrow">
+          Case no. 04–12–2026 · Active investigation
+        </div>
+
+        <h1>
+          The case of<br />
+          <em>the birthday boy.</em>
+        </h1>
+
+        <p class="subtitle">
+          A suspiciously good human has been identified.
+          The investigation can wait — today is all about celebrating him.
+        </p>
+
+        <div class="red-mark" aria-label="A little red smiley mark">
+          <i></i>
+        </div>
+
       </section>
 
       <div class="divider"></div>
 
-      <section class="countdown-section" aria-label="Birthday countdown">
-        <div class="section-label">Time remaining until the big reveal</div>
-        <div class="countdown" id="countdown">
-          <div class="time-box"><span class="number" id="days">00</span><span class="unit">Days</span></div>
-          <div class="time-box"><span class="number" id="hours">00</span><span class="unit">Hours</span></div>
-          <div class="time-box"><span class="number" id="minutes">00</span><span class="unit">Minutes</span></div>
-          <div class="time-box"><span class="number" id="seconds">00</span><span class="unit">Seconds</span></div>
+      <!-- FIXED BIRTHDAY TIMER -->
+
+      <section class="countdown-section" aria-label="Birthday timer">
+
+        <div class="section-label">
+          The big day is finally here
         </div>
-        <p class="countdown-note" id="countdown-note">Patrick Jane would probably claim he already knows the outcome.</p>
+
+        <div class="countdown" id="countdown">
+
+          <div class="time-box">
+            <span class="number">00</span>
+            <span class="unit">Hours</span>
+          </div>
+
+          <div class="time-box">
+            <span class="number">00</span>
+            <span class="unit">Minutes</span>
+          </div>
+
+          <div class="time-box">
+            <span class="number">00</span>
+            <span class="unit">Seconds</span>
+          </div>
+
+        </div>
+
+        <p class="countdown-note">
+          No more waiting. The celebrations begin now.
+        </p>
+
       </section>
+
+      <!-- EVIDENCE / PHOTO SECTION -->
 
       <section class="case-section" id="evidence">
+
         <div class="photo-wrap">
-          <img id="birthday-photo" src="him.png" alt="The birthday boy — evidence photograph" />
-          <div class="photo-placeholder" id="photo-placeholder">The evidence photograph could not be found<br />Keep <strong>him.png</strong> beside this file</div>
-          <p class="photo-caption">Exhibit A · A highly suspicious selfie, submitted by the witness</p>
+
+          <img
+            id="birthday-photo"
+            src="him.png"
+            alt="The birthday boy — evidence photograph"
+          />
+
+          <div class="photo-placeholder" id="photo-placeholder">
+            The evidence photograph could not be found<br />
+            Keep <strong>him.png</strong> beside this file
+          </div>
+
+          <p class="photo-caption">
+            Exhibit A · A highly suspicious selfie, submitted by the witness
+          </p>
+
         </div>
+
         <div class="case-copy">
-          <div class="eyebrow">Subject profile</div>
-          <h2>Elementary, my dear Jane.</h2>
-          <p>After careful observation, questionable deductions, and absolutely no help from a psychic, the team has reached a conclusion: this individual is responsible for another year of being wonderfully ridiculous.</p>
-          <p>Known associates describe the subject as a rare combination of chaos, charm, and suspiciously good company. Approach with cake. Do not trust any claims of “I don't want a party.”</p>
-          <div class="clue">“The best way to solve this case is to follow the cake.” — probably Jane, definitely us</div>
+
+          <div class="eyebrow">
+            Subject profile
+          </div>
+
+          <h2>
+            Elementary, my dear Jane.
+          </h2>
+
+          <p>
+            After careful observation, questionable deductions,
+            and absolutely no help from a psychic, the team has
+            reached a conclusion: this individual is responsible
+            for another year of being wonderfully ridiculous.
+          </p>
+
+          <p>
+            Known associates describe the subject as a rare combination
+            of chaos, charm, and suspiciously good company.
+            Approach with cake. Do not trust any claims of
+            “I don't want a party.”
+          </p>
+
+          <div class="clue">
+            “The best way to solve this case is to follow the cake.”
+            — probably Jane, definitely us
+          </div>
+
         </div>
+
       </section>
+
+      <!-- FINAL SECTION AND MESSAGE BUTTON -->
 
       <section class="closing">
-        <div class="eyebrow">Final piece of evidence</div>
-        <h2>The final report is sealed.</h2>
-        <p>One witness has submitted a rather affectionate statement. Its contents remain classified until the countdown reaches zero.</p>
-        <div class="clue">No tricks, no psychic predictions. Just wait for the clock to run out. — The CBI</div>
+
+        <div class="eyebrow">
+          Final piece of evidence
+        </div>
+
+        <h2>
+          The final report is sealed.
+        </h2>
+
+        <p>
+          One witness has submitted a rather affectionate statement.
+          The report is ready whenever you're curious enough to open it.
+        </p>
+
+        <div class="clue">
+          No tricks, no psychic predictions. The statement is ready
+          whenever you are. — The CBI
+        </div>
+
+        <button
+          class="button"
+          id="open-message"
+          type="button"
+        >
+          Open the sealed message
+        </button>
+
       </section>
+
     </main>
 
-    <dialog class="birthday-dialog" id="birthday-dialog" aria-labelledby="birthday-dialog-title">
-      <div class="eyebrow">Case officially closed · 04 January 2027</div>
-      <div class="red-mark" aria-hidden="true"><i></i></div>
-      <p class="letter-kicker">A statement from witness Afreen</p>
-      <h2 id="birthday-dialog-title">HAPPY BIRTHDAY, YOU MENACE.</h2>
-      <div class="letter-message">
-        <p>happy birthday to you, you absolute menace little creature&lt;/3</p>
-        <p>I genuinely don't know how someone can be simultaneously so annoying and so lovely, but you've somehow made it your entire personality.</p>
-        <p>you do realise i loveveveve ragebaiting you although tu gussa nahi hota kyunki you're lwk used to it baby( also I agree i fold real fast okay ✋🏻✋🏻✋🏻)</p>
-        <p>but ya, im glad I have you re cutu,<br />i love being around you, i love cuddling you and i absolutely love being called pagal 🙄🙄🙄🙄🙄🙄 by you ok.</p>
-        <p>you're someone I cherish alot more than i probably should asshole</p>
-        <p>I hope your birthday is as wonderful as you are cutie<br />love you mwahhh<br />kiskiskiskisisisjsks</p>
-        <p class="signoff">~afreen</p>
+    <!-- BIRTHDAY MESSAGE POPUP -->
+
+    <dialog
+      class="birthday-dialog"
+      id="birthday-dialog"
+      aria-labelledby="birthday-dialog-title"
+    >
+
+      <div class="eyebrow">
+        Case officially closed · 04 December 2026
       </div>
-      <button class="button" id="close-dialog" type="button">Close the file</button>
+
+      <div class="red-mark" aria-hidden="true">
+        <i></i>
+      </div>
+
+      <p class="letter-kicker">
+        A statement from witness Afreen
+      </p>
+
+      <h2 id="birthday-dialog-title">
+        HAPPY BIRTHDAY, YOU MENACE.
+      </h2>
+
+      <div class="letter-message">
+
+        <p>
+          happy birthday to you, you absolute menace little creature</3
+        </p>
+
+        <p>
+          I genuinely don't know how someone can be simultaneously
+          so annoying and so lovely, but you've somehow made it
+          your entire personality.
+        </p>
+
+        <p>
+          you do realise i loveveveve ragebaiting you although
+          tu gussa nahi hota kyunki you're lwk used to it baby
+          ( also I agree i fold real fast okay ✋🏻✋🏻✋🏻)
+        </p>
+
+        <p>
+          but ya, im glad I have you re cutu,<br />
+          i love being around you, i love cuddling you and i absolutely
+          love being called pagal 🙄🙄🙄🙄🙄🙄 by you ok.
+        </p>
+
+        <p>
+          you're someone I cherish alot more than i probably should asshole
+        </p>
+
+        <p>
+          I hope your birthday is as wonderful as you are cutie
+        </p>
+
+        <p>
+          now be the next sergey brin and buy me jaihind rolls 💗<br />
+          (I will share ok sweetu)
+        </p>
+
+        <p>
+          love you mwahhh<br />
+          kiskiskiskisisisjsks
+        </p>
+
+        <p class="signoff">
+          ~afreen
+        </p>
+
+      </div>
+
+      <button
+        class="button"
+        id="close-dialog"
+        type="button"
+      >
+        Close the file
+      </button>
+
     </dialog>
 
+    <!-- FOOTER -->
+
     <footer>
-      <span>CBI · Case file 0401</span>
+      <span>CBI · Case file 0412</span>
       <span>Some secrets are best celebrated.</span>
     </footer>
+
   </div>
 
+  <!-- JAVASCRIPT -->
+
   <script>
-    // The countdown targets midnight at the start of 4 January 2027 in Kolkata (IST).
-    const birthday = new Date('2027-01-04T00:00:00+05:30').getTime();
-    const fields = {
-      days: document.getElementById('days'),
-      hours: document.getElementById('hours'),
-      minutes: document.getElementById('minutes'),
-      seconds: document.getElementById('seconds')
-    };
-    const note = document.getElementById('countdown-note');
+
+    // Get the message dialog and buttons
+
     const birthdayDialog = document.getElementById('birthday-dialog');
+
     const closeDialog = document.getElementById('close-dialog');
-    let birthdayUnlocked = false;
-    let countdownInterval = null;
 
-    function unlockBirthday() {
-      if (birthdayUnlocked) return;
-      birthdayUnlocked = true;
-      note.textContent = "The wait is over. Witness Afreen’s statement is now unsealed. Happy birthday!";
-      if (!birthdayDialog.open) birthdayDialog.showModal();
-    }
+    const openMessage = document.getElementById('open-message');
 
-    function updateCountdown() {
-      const remaining = birthday - Date.now();
-      if (remaining <= 0) {
-        Object.values(fields).forEach(field => field.textContent = '00');
-        unlockBirthday();
-        clearInterval(countdownInterval);
-        return;
-      }
-      fields.days.textContent = String(Math.floor(remaining / 86400000)).padStart(2, '0');
-      fields.hours.textContent = String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, '0');
-      fields.minutes.textContent = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, '0');
-      fields.seconds.textContent = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
-    }
-    updateCountdown();
-    countdownInterval = setInterval(updateCountdown, 1000);
+
+    // PHOTO HANDLING
 
     const photo = document.getElementById('birthday-photo');
-    const placeholder = document.getElementById('photo-placeholder');
-    photo.addEventListener('load', () => { photo.style.display = 'block'; placeholder.style.display = 'none'; });
-    photo.addEventListener('error', () => { photo.style.display = 'none'; placeholder.style.display = 'grid'; });
 
-    closeDialog.addEventListener('click', () => birthdayDialog.close());
+    const placeholder = document.getElementById('photo-placeholder');
+
+    photo.addEventListener('load', () => {
+
+      photo.style.display = 'block';
+
+      placeholder.style.display = 'none';
+
+    });
+
+    photo.addEventListener('error', () => {
+
+      photo.style.display = 'none';
+
+      placeholder.style.display = 'grid';
+
+    });
+
+
+    // OPEN THE BIRTHDAY MESSAGE
+
+    openMessage.addEventListener('click', () => {
+
+      if (!birthdayDialog.open) {
+
+        birthdayDialog.showModal();
+
+      }
+
+    });
+
+
+    // CLOSE THE BIRTHDAY MESSAGE
+
+    closeDialog.addEventListener('click', () => {
+
+      birthdayDialog.close();
+
+    });
+
   </script>
+
 </body>
 </html>
